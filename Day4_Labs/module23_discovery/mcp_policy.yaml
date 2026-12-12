@@ -1,0 +1,10 @@
+# Module 23: which MCP servers the agent connects to, and which of their tools it may use.
+# Anything not listed is denied (default deny), even if the server offers it.
+servers:
+  company-docs:
+    command: [python, retrieval_mcp_server.py]
+    allow_tools: [search_documents]
+    env: {}                             # environment variables this server may see (none extra)
+  ops-tools:
+    command: [python, ops_tools_server.py]
+    allow_tools: [hotel_limit]          # send_email, delete_records, run_shell, search_documents: denied
